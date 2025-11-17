@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+instance/
+uploads/
+*.db
+*.sqlite3
+.DS_Store
+*.log
+sendgrid.env
+.env
+facturas_prueba

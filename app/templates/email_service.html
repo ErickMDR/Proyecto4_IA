@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factura Pendiente de Aprobación</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+            background-color: #f5f5f5;
+        }
+        .container { 
+            max-width: 600px; 
+            margin: 0 auto; 
+            background: white;
+            border: 1px solid #ddd; 
+            border-radius: 8px;
+            padding: 20px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header { 
+            background: #2c3e50; 
+            color: white;
+            padding: 15px; 
+            text-align: center; 
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin: 20px 0; 
+        }
+        .table th, .table td { 
+            border: 1px solid #ddd; 
+            padding: 12px; 
+            text-align: left; 
+        }
+        .table th {
+            background: #f8f9fa;
+        }
+        .button-container { 
+            text-align: center; 
+            margin: 30px 0;
+        }
+        .button { 
+            display: inline-block; 
+            padding: 12px 25px; 
+            margin: 10px; 
+            text-decoration: none; 
+            color: white; 
+            border-radius: 5px; 
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .approve { 
+            background: #28a745; 
+        }
+        .approve:hover {
+            background: #218838;
+        }
+        .reject { 
+            background: #dc3545; 
+        }
+        .reject:hover {
+            background: #c82333;
+        }
+        .footer { 
+            margin-top: 20px; 
+            font-size: 12px; 
+            color: #666; 
+            text-align: center;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        .accuracy {
+            background: #e9ecef;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        .status-badge { 
+            padding: 4px 8px; 
+            border-radius: 4px; 
+            font-size: 12px; 
+            font-weight: bold; 
+        }
+        .status-pending { 
+            background: #fff3cd; 
+            color: #856404; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>📋 Factura Pendiente de Aprobación</h2>
+        </div>
+        
+        <p>Se ha procesado una nueva factura que requiere su revisión y aprobación:</p>
+        
+        <table class="table">
+            <tr>
+                <th>Proveedor</th>
+                <td>{{ factura.nombre_proveedor }}</td>
+            </tr>
+            <tr>
+                <th>N° Factura</th>
+                <td>{{ factura.numero_factura }}</td>
+            </tr>
+            <tr>
+                <th>Fecha de Emisión</th>
+                <td>
+                    {% if factura.fecha_emision %}
+                        {{ factura.fecha_emision.strftime('%d/%m/%Y') }}
+                    {% else %}
+                        No identificada
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <th>Monto Total</th>
+                <td>
+                    {% if factura.monto_total %}
+                        Bs {{ "%.2f"|format(factura.monto_total) }}
+                    {% else %}
+                        No identificado
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <th>Impuestos (IVA)</th>
+                <td>
+                    {% if factura.impuestos %}
+                        Bs {{ "%.2f"|format(factura.impuestos) }}
+                    {% else %}
+                        No identificado
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <th>Estado Actual</th>
+                <td>
+                    <span class="status-badge status-pending">En Proceso</span>
+                </td>
+            </tr>
+        </table>
+
+        {% if precision %}
+        <div class="accuracy">
+            <strong>🎯 Precisión de extracción automática:</strong> {{ "%.1f"|format(precision * 100) }}%
+        </div>
+        {% endif %}
+        
+        <div class="button-container">
+            <p><strong>Seleccione una acción para esta factura:</strong></p>
+            <a href="{{ approve_url }}" class="button approve">✅ Aprobar Factura</a>
+            <a href="{{ reject_url }}" class="button reject">❌ Rechazar Factura</a>
+        </div>
+        
+        <div class="footer">
+            <p><strong>Sistema Automatizado de Procesamiento de Facturas - IA</strong></p>
+            <p>Este es un mensaje automático. Por favor no responder a este correo.</p>
+            <p>ID de la factura: {{ factura.id }} | Fecha de procesamiento: {{ fecha_actual }}</p>
+        </div>
+    </div>
+</body>
+</html>
